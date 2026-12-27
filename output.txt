@@ -1,0 +1,25 @@
+=== 1. Borrowing & Already-Borrowed Error ===
+Alice borrowed: Book: Python 101 by A. Rao (ID 1)
+Alice's borrowed titles: ['Python 101']
+Could not borrow: 'Python 101' is already borrowed and currently unavailable.
+
+=== 2. Borrow-Limit Error, Not-Borrowed Error & Returning Items ===
+Bob borrowed: Magazine: Tech Today, Issue #42 (ID 2)
+Could not borrow: Bob has reached the borrow limit of 1 item(s).
+Could not return: Alice cannot return 'Space Odyssey' because it is not in their borrowed list.
+Alice returned 'Python 101' (2 days late) -> fee: Rs 4
+Alice's borrowed titles after return: []
+Bob returned 'Tech Today' (on time) -> fee: Rs 0
+
+=== 3. Polymorphism: Late Fees (No Type Checks) ===
+Book: Python 101 by A. Rao (ID 1) -> late fee for 3 days: Rs 6
+Magazine: Tech Today, Issue #42 (ID 2) -> late fee for 3 days: Rs 3
+DVD: Space Odyssey, 149 mins (ID 3) -> late fee for 3 days: Rs 15
+
+=== 4. Shared Class Attribute ===
+Total items created (via Book.total_items): 3
+Total items created (via LibraryItem.total_items): 3
+
+=== 5. Encapsulation Check ===
+Direct access to book.__available blocked -> AttributeError: 'Book' object has no attribute '__available'
+Proper check via book.is_available(): True
